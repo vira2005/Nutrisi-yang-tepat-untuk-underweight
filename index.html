@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Edukatif: Underweight</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; }
+        .section { margin-bottom: 30px; }
+        input, button { padding: 10px; margin: 5px; }
+        button { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        #bmi-result { font-weight: bold; color: #d9534f; }
+        .quiz { display: none; }
+        .quiz.active { display: block; }
+        .question { margin-bottom: 20px; }
+        .options { margin-left: 20px; }
+        #score { font-size: 1.2em; color: #5cb85c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aplikasi Edukatif: Memahami Underweight</h1>
+        
+        <div class="section" id="info">
+            <h2>Apa itu Underweight?</h2>
+            <p>Underweight adalah kondisi di mana berat badan seseorang di bawah normal berdasarkan tinggi badan. Ini bisa disebabkan oleh kurangnya asupan nutrisi, penyakit, atau gaya hidup. Efeknya termasuk kelelahan, sistem kekebalan lemah, dan masalah kesehatan lainnya.</p>
+            <h3>Penyebab:</h3>
+            <ul>
+                <li>Kurang makan atau diet ekstrem.</li>
+                <li>Penyakit seperti tiroid atau gangguan pencernaan.</li>
+                <li>Stres atau gangguan makan.</li>
+            </ul>
+            <h3>Tips Mengatasi:</h3>
+            <ul>
+                <li>Tingkatkan asupan kalori dengan makanan bergizi.</li>
+                <li>Olahraga ringan untuk membangun massa otot.</li>
+                <li>Konsultasi dokter jika diperlukan.</li>
+            </ul>
+            <button onclick="showSection('bmi')">Coba Kalkulator BMI</button>
+            <button onclick="showSection('quiz')">Ikuti Quiz</button>
+        </div>
+        
+        <div class="section" id="bmi" style="display: none;">
+            <h2>Kalkulator BMI</h2>
+            <p>Masukkan tinggi (cm) dan berat (kg):</p>
+            <input type="number" id="height" placeholder="Tinggi (cm)">
+            <input type="number" id="weight" placeholder="Berat (kg)">
+            <button onclick="calculateBMI()">Hitung BMI</button>
+            <p id="bmi-result"></p>
+            <button onclick="showSection('info')">Kembali ke Info</button>
+        </div>
+        
+        <div class="section quiz" id="quiz">
+            <h2>Quiz Underweight</h2>
+            <div class="question">
+                <p>1. Apa yang dimaksud dengan underweight?</p>
+                <div class="options">
+                    <input type="radio" name="q1" value="a"> Berat badan di atas normal<br>
+                    <input type="radio" name="q1" value="b"> Berat badan di bawah normal<br>
+                    <input type="radio" name="q1" value="c"> Berat badan ideal<br>
+                </div>
+            </div>
+            <div class="question">
+                <p>2. Salah satu penyebab underweight adalah?</p>
+                <div class="options">
+                    <input type="radio" name="q2" value="a"> Terlalu banyak makan<br>
+                    <input type="radio" name="q2" value="b"> Kurang asupan nutrisi<br>
+                    <input type="radio" name="q2" value="c"> Olahraga berlebihan<br>
+                </div>
+            </div>
+            <div class="question">
+                <p>3. Tips untuk mengatasi underweight?</p>
+                <div class="options">
+                    <input type="radio" name="q3" value="a"> Kurangi makan<br>
+                    <input type="radio" name="q3" value="b"> Tingkatkan kalori dengan makanan sehat<br>
+                    <input type="radio" name="q3" value="c"> Hindari dokter<br>
+                </div>
+            </div>
+            <button onclick="checkQuiz()">Periksa Jawaban</button>
+            <p id="score"></p>
+            <button onclick="showSection('info')">Kembali ke Info</button>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+        }
+
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value) / 100;
+            const weight = parseFloat(document.getElementById('weight').value);
+            if (height > 0 && weight > 0) {
+                const bmi = (weight / (height * height)).toFixed(2);
+                let category = '';
+                if (bmi < 18.5) category = 'Underweight';
+                else if (bmi < 25) category = 'Normal';
+                else category = 'Overweight';
+                document.getElementById('bmi-result').textContent = `BMI Anda: ${bmi} (${category})`;
+            } else {
+                document.getElementById('bmi-result').textContent = 'Masukkan nilai yang valid!';
+            }
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            const answers = { q1: 'b', q2: 'b', q3: 'b' };
+            for (let q in answers) {
+                const selected = document.querySelector(`input[name=${q}]:checked`);
+                if (selected && selected.value === answers[q]) score++;
+            }
+            document.getElementById('score').textContent = `Skor Anda: ${score}/3`;
+        }
+    </script>
+</body>
+</html>
